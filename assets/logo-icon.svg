@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="railGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A4B8C"/>
+      <stop offset="100%" stop-color="#0F2342"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded rail badge -->
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#railGrad)"/>
+  <!-- Ticket notch cutouts on left & right -->
+  <circle cx="4" cy="32" r="5" fill="#F3F5F9"/>
+  <circle cx="60" cy="32" r="5" fill="#F3F5F9"/>
+  <!-- Clean speech/ticket frame + confirmation check -->
+  <path d="M18 19h28a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H30l-8 7v-7h-4a4 4 0 0 1-4-4V23a4 4 0 0 1 4-4Z"
+        fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M24 30l5.5 5.5L41 24"
+        fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Saffron signal indicator -->
+  <circle cx="49" cy="15" r="5.5" fill="#D95D24" stroke="#FFFFFF" stroke-width="2.2"/>
+</svg>
