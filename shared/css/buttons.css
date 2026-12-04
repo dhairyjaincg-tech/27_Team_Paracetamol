@@ -1,0 +1,242 @@
+/* ==========================================================================
+   buttons.css  -  Unified Button System for TickTalk
+   Clean, aligned, accessible buttons inspired by modern Rail-Tech portals.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. PRIMARY ACTION BUTTON (.btn-go)
+   Used for primary conversion CTAs ("Check Confirmation", "Analyse My Ticket").
+   ========================================================================== */
+.btn-go-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+.btn-go {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 24px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  font-size: .98rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(26, 75, 140, .22);
+  transition: background-color .2s ease, transform .18s ease, box-shadow .2s ease;
+}
+
+.btn-go .btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .2s ease;
+}
+
+.btn-go:active { transform: scale(.98); }
+
+@media (hover: hover) {
+  .btn-go:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(18, 52, 99, .26);
+  }
+  .btn-go:hover .btn-icon { transform: translateX(3px); }
+}
+
+/* Urgent high-risk CTA ("Book Alternative Now") */
+.btn-go.alert {
+  background: var(--bad);
+  box-shadow: 0 3px 10px rgba(185, 28, 28, .22);
+}
+@media (hover: hover) {
+  .btn-go.alert:hover {
+    background: #991B1B;
+    box-shadow: 0 6px 16px rgba(153, 27, 27, .26);
+  }
+}
+
+/* Warm saffron variant */
+.btn-go.accent {
+  background: var(--accent);
+  box-shadow: 0 3px 10px rgba(217, 93, 36, .24);
+}
+@media (hover: hover) {
+  .btn-go.accent:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 6px 16px rgba(191, 77, 24, .28);
+  }
+}
+
+
+/* ==========================================================================
+   2. STANDARD BUTTONS (.btn + variant)
+   ========================================================================== */
+.btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: .92rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform .18s ease, background-color .2s ease,
+              color .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.btn svg, .btn-go svg { width: 18px; height: 18px; flex: 0 0 auto; }
+.btn:active { transform: scale(.98); }
+.btn:focus-visible { outline: 2.5px solid var(--primary); outline-offset: 2px; }
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(26, 75, 140, .18);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(217, 93, 36, .2);
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--primary);
+  border-color: #B8CAE3;
+}
+
+.btn-soft {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: #C8D9F1;
+}
+
+.btn-danger {
+  background: var(--surface);
+  color: var(--bad);
+  border-color: var(--bad-border);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--navy);
+  padding-inline: 12px;
+}
+
+@media (hover: hover) {
+  .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 5px 14px rgba(18, 52, 99, .22); }
+  .btn-accent:hover  { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 5px 14px rgba(191, 77, 24, .24); }
+  .btn-outline:hover { background: var(--primary-soft); border-color: var(--primary); transform: translateY(-1px); }
+  .btn-soft:hover    { background: #D7E5F7; border-color: #A8C2E6; transform: translateY(-1px); }
+  .btn-danger:hover  { background: var(--bad); border-color: var(--bad); color: #fff; transform: translateY(-1px); }
+  .btn-ghost:hover   { background: var(--primary-soft); color: var(--primary); }
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: .84rem;
+  border-radius: 8px;
+}
+
+.btn-block { width: 100%; }
+
+.btn[disabled], .btn.is-disabled,
+.btn-go[disabled] {
+  opacity: .6;
+  pointer-events: none;
+}
+
+
+/* ==========================================================================
+   3. RIPPLE EFFECT
+   ========================================================================== */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .38);
+  transform: scale(0);
+  opacity: .75;
+  pointer-events: none;
+  animation: rippleGrow .5s ease-out forwards;
+}
+
+.btn-outline .ripple,
+.btn-soft .ripple,
+.btn-ghost .ripple,
+.btn-danger .ripple { background: rgba(26, 75, 140, .18); }
+
+@keyframes rippleGrow {
+  to { transform: scale(2.4); opacity: 0; }
+}
+
+
+/* ==========================================================================
+   4. LOADING SPINNER STATE
+   ========================================================================== */
+.btn.loading,
+.btn-go.loading {
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.btn.loading::after,
+.btn-go.loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 2.5px solid rgba(255, 255, 255, .4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: btnSpin .7s linear infinite;
+}
+
+.btn-outline.loading::after,
+.btn-soft.loading::after,
+.btn-ghost.loading::after,
+.btn-danger.loading::after {
+  border-color: rgba(26, 75, 140, .2);
+  border-top-color: var(--primary);
+}
+
+@keyframes btnSpin { to { transform: rotate(360deg); } }
+
+
+/* ==========================================================================
+   5. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 599px) {
+  .btn { width: 100%; }
+  .btn-sm { width: auto; }
+  .btn-go { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 400px) {
+  .btn-go { padding: 12px 18px; font-size: .94rem; }
+  .btn { padding: 10px 14px; }
+}
