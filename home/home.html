@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TickTalk - Ticket ka tension? Let&rsquo;s talk!</title>
+  <meta name="description" content="TickTalk reads your railway waiting list ticket, shows a simulated confirmation score with reasons, and warns you in time to book an alternative.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/buttons.css">
+  <link rel="stylesheet" href="../shared/css/navbar.css">
+  <link rel="stylesheet" href="home.css">
+</head>
+
+<body data-page="home">
+
+  <div id="navbar"></div>
+
+  <main class="page-enter">
+
+    <!-- ================================================================
+         1. HERO  (Rail-Tech copy + Live WL Intelligence Card)
+         ================================================================ -->
+    <section class="hero">
+      <div class="container hero-grid">
+
+        <div class="hero-copy">
+          <span class="badge chip-info">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 17-2 4"/><path d="m16 17 2 4"/></svg>
+            Indian Rail WL Decision Assistant
+          </span>
+
+          <h1 class="hero-title" aria-label="Ticket ka tension? Let&rsquo;s talk!">
+            <span id="typedText">Ticket ka tension? Let&rsquo;s talk!</span><span class="caret" aria-hidden="true"></span>
+          </h1>
+
+          <p class="lead">
+            Enter your 10-digit PNR number. TickTalk resolves your train, route, and waitlist
+            movement automatically into one transparent score and a clear decision: wait or switch.
+          </p>
+
+          <div class="hero-actions">
+            <span class="btn-go-wrap">
+              <a class="btn-go" href="../check/check.html">
+                Check PNR Confirmation
+                <span class="btn-icon">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+                  </svg>
+                </span>
+              </a>
+            </span>
+            <a class="btn btn-outline" href="#how-it-works">How it works</a>
+          </div>
+
+          <ul class="hero-points">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              6 rules, fully explained
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              No login needed to check
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+              Honest Act-By deadline
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right side: Sleek Rail Intelligence Preview Card -->
+        <div class="hero-visual">
+          <div class="rail-card">
+            <div class="rail-card-top">
+              <div>
+                <span class="rail-code">PNR 4128956321 &middot; TRAIN 12951 &middot; 3A &middot; GNWL</span>
+                <h2 class="rail-name">Mumbai Central &ndash; New Delhi Rajdhani</h2>
+              </div>
+              <span class="badge badge-sim">Sample preview</span>
+            </div>
+
+            <!-- Route corridor with subtle moving express train icon -->
+            <div class="route-corridor" aria-hidden="true">
+              <div class="station-pt">
+                <strong>MMCT</strong>
+                <span>Mumbai</span>
+              </div>
+              <div class="corridor-track">
+                <span class="corridor-line"></span>
+                <span class="corridor-train">
+                  <svg viewBox="0 0 28 16" width="28" height="16" fill="none">
+                    <path d="M2 12h20l4-4-3-5H4a2 2 0 0 0-2 2v7Z" fill="#1A4B8C"/>
+                    <rect x="5" y="5" width="4" height="3" rx=".8" fill="#E8F0FA"/>
+                    <rect x="11" y="5" width="4" height="3" rx=".8" fill="#E8F0FA"/>
+                    <path d="M17 5h4l2 3h-6V5Z" fill="#D95D24"/>
+                    <circle cx="7" cy="13.5" r="1.5" fill="#0F2342"/>
+                    <circle cx="17" cy="13.5" r="1.5" fill="#0F2342"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="station-pt text-right">
+                <strong>NDLS</strong>
+                <span>New Delhi</span>
+              </div>
+            </div>
+
+            <!-- Metrics row -->
+            <div class="rail-metrics">
+              <div class="rail-metric">
+                <span>WL Movement</span>
+                <strong>24 &rarr; 14</strong>
+              </div>
+              <div class="rail-metric">
+                <span>Score</span>
+                <strong class="text-good">82 / 95</strong>
+              </div>
+              <div class="rail-metric">
+                <span>Verdict</span>
+                <span class="badge chip-good">WAIT</span>
+              </div>
+            </div>
+
+            <!-- Progress bar + explanation -->
+            <div class="rail-insight">
+              <div class="insight-head">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                <span>Ticket Talks</span>
+                <span class="insight-date">9 days left</span>
+              </div>
+              <p>WL moved up 10 places (+8 pts) with a short queue of 14 (+12 pts). Waiting looks fair.</p>
+              <span class="insight-bar"><span></span></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================
+         2. PROBLEM  (3 cards on tinted band)
+         ================================================================ -->
+    <section class="section section-band" id="problem">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge chip-warn">The problem</span>
+          <h2 class="mt-2">A waiting list ticket is a guessing game</h2>
+          <p>Three things go wrong for almost every WL passenger a few days before the journey.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card card-hover reveal">
+            <div class="card-icon is-warn" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            </div>
+            <h3>You cannot see the chart</h3>
+            <p>Until final chart preparation, nobody tells you if a berth will clear. You keep refreshing PNR status and hoping.</p>
+          </article>
+
+          <article class="card card-hover reveal">
+            <div class="card-icon is-accent" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+            </div>
+            <h3>Percentages lack reasons</h3>
+            <p>Typical apps show a bare percentage with no breakdown. You cannot tell whether 42% means hold on or switch today.</p>
+          </article>
+
+          <article class="card card-hover reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            </div>
+            <h3>Warnings arrive too late</h3>
+            <p>By the time the queue stalls, alternate trains and AC buses are already sold out or priced much higher.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         3. HOW IT WORKS  (4 steps)
+         ================================================================ -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge chip-info">How it works</span>
+          <h2 class="mt-2">Four steps from ticket to decision</h2>
+          <p>No sign-up needed to check. Log in only when you want to save tickets for rechecking.</p>
+        </div>
+
+        <ol class="steps reveal">
+          <li class="step">
+            <span class="step-number">01</span>
+            <h3>Enter your 10-digit PNR</h3>
+            <p>Type your PNR number (or select a demo PNR). Train, route, class, and WL status load automatically.</p>
+          </li>
+          <li class="step">
+            <span class="step-number">02</span>
+            <h3>Evaluate 6 factors</h3>
+            <p>Queue size, movement so far, days left, quota priority, route trend and travel season.</p>
+          </li>
+          <li class="step">
+            <span class="step-number">03</span>
+            <h3>Your ticket talks</h3>
+            <p>Each factor appears in plain language: what helped, what hurt, and by how many points.</p>
+          </li>
+          <li class="step">
+            <span class="step-number">04</span>
+            <h3>Act before deadline</h3>
+            <p>Get a clear WAIT, WATCH, or SWITCH verdict along with your safe Act-By date and backups.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         4. FEATURES  (6 cards on tinted band)
+         ================================================================ -->
+    <section class="section section-band" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge chip-good">Capabilities</span>
+          <h2 class="mt-2">Not just a number, a transparent breakdown</h2>
+          <p>Everything runs deterministically in your browser with zero hidden formulas.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card card-hover reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+            </div>
+            <h3>Confirmation Score</h3>
+            <p>A transparent 5 to 95 score calculated from six visible rules you can inspect line by line.</p>
+          </article>
+
+          <article class="card card-hover reveal">
+            <div class="card-icon is-good" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <h3>Ticket Talks</h3>
+            <p>Your ticket explains its own odds in concise conversational cards with positive and risk flags.</p>
+          </article>
+
+          <article class="card card-hover reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+            </div>
+            <h3>What-If Simulator</h3>
+            <p>Slide your current WL number to see how your score, risk level, and verdict shift in real time.</p>
+          </article>
+
+          <article class="card card-hover reveal">
+            <div class="card-icon is-accent" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3>Act-By Deadline</h3>
+            <p>Highlights the last practical day to switch before alternate trains and buses sell out.</p>
+          </article>
+
+          <article class="card card-hover reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </div>
+            <h3>WL Trend Graph</h3>
+            <p>Visualises past waitlist movement alongside a projected trajectory leading up to departure.</p>
+          </article>
+
+          <article class="card card-hover reveal">
+            <div class="card-icon is-warn" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 17-2 4"/><path d="m16 17 2 4"/></svg>
+            </div>
+            <h3>Alternatives &amp; Connecting Paths</h3>
+            <p>Direct trains, AC buses, and smart 2-leg connecting (Train + Bus) split journeys sorted by fare, time, or duration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         5. STATS STRIP
+         ================================================================ -->
+    <section class="stats-strip">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat">
+            <span class="stat-number mono" data-count="6">0</span>
+            <span class="stat-label">Factors analysed per ticket</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number mono" data-count="3">0</span>
+            <span class="stat-label">Clear verdicts: Wait, Watch, Switch</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number mono" data-count="100" data-suffix="%">0</span>
+            <span class="stat-label">Transparent rule breakdown</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number mono" data-count="0">0</span>
+            <span class="stat-label">External tracking or backend</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         6. SAMPLE RESULT PREVIEW
+         ================================================================ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge badge-sim">Simulated preview</span>
+          <h2 class="mt-2">What your analysis looks like</h2>
+          <p>A clear score ring, an actionable verdict, and every point explained.</p>
+        </div>
+
+        <div class="preview-card card card-lg reveal">
+          <div class="preview-left">
+            <svg class="mini-ring" viewBox="0 0 120 120" role="img" aria-label="Sample score 82 out of 95">
+              <circle class="mini-ring-track" cx="60" cy="60" r="52"></circle>
+              <circle class="mini-ring-fill" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="mini-ring-text">
+              <strong class="mono">82</strong>
+              <span>/ 95</span>
+            </div>
+            <span class="badge chip-good">Good signs</span>
+          </div>
+
+          <div class="preview-right">
+            <div class="preview-header">
+              <div>
+                <h3>PNR 4128956321 &middot; 12951 &middot; Mumbai &rarr; Delhi</h3>
+                <p class="small">3A &middot; GNWL &middot; WL 24 &rarr; WL 14 &middot; 9 days left</p>
+              </div>
+              <span class="verdict-pill verdict-wait">WAIT</span>
+            </div>
+
+            <ul class="preview-factors">
+              <li><span class="dot dot-good"></span> WL moved up by 10 places <strong class="text-good mono">+8</strong></li>
+              <li><span class="dot dot-good"></span> Short queue of 14 passengers <strong class="text-good mono">+12</strong></li>
+              <li><span class="dot dot-bad"></span> Peak travel window on this route <strong class="text-bad mono">-6</strong></li>
+            </ul>
+
+            <div class="preview-actions">
+              <a class="btn btn-primary" href="../check/check.html">Try with your PNR</a>
+              <a class="btn btn-outline" href="../about/about.html#score">Read scoring rules</a>
+            </div>
+            <p class="tiny text-muted mt-2">Sample ticket. Every score on TickTalk is a simulated demo score, not an official railway probability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         7. FINAL CTA BAND
+         ================================================================ -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div class="cta-copy">
+            <span class="badge chip-info mb-2">Ready in 20 seconds</span>
+            <h2>Still wondering whether to wait?</h2>
+            <p>Enter your WL numbers to see a complete breakdown and whether you should wait, watch, or switch.</p>
+          </div>
+          <div class="cta-action">
+            <span class="btn-go-wrap">
+              <a class="btn-go accent" href="../check/check.html">
+                Check PNR Confirmation
+                <span class="btn-icon">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+                  </svg>
+                </span>
+              </a>
+            </span>
+            <p class="tiny">Free &middot; No sign-up &middot; Runs locally in your browser</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../shared/js/data.js"></script>
+  <script src="../shared/js/auth.js"></script>
+  <script src="../shared/js/common.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

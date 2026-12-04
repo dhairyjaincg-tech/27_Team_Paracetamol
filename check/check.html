@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Check PNR - TickTalk</title>
+  <meta name="description" content="Enter your 10-digit PNR number to fetch waiting list details and get a simulated confirmation score with every reason explained.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/buttons.css">
+  <link rel="stylesheet" href="../shared/css/navbar.css">
+  <link rel="stylesheet" href="check.css">
+</head>
+
+<body data-page="check">
+
+  <div id="navbar"></div>
+
+  <main class="page-enter">
+
+    <!-- ================================================================
+         PAGE HEADER
+         ================================================================ -->
+    <section class="check-head">
+      <div class="container">
+        <span class="badge chip-info">Step 1 of 2 &middot; PNR Lookup</span>
+        <h1>Check your PNR confirmation</h1>
+        <p class="lead">Enter your 10-digit PNR number. TickTalk resolves your train, route, and waitlist status automatically to explain all six confirmation signals.</p>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         PNR LOOKUP FORM + SIDEBAR GUIDES
+         ================================================================ -->
+    <section class="check-body">
+      <div class="container check-layout">
+
+        <!-- ---------------- PNR FORM CARD ---------------- -->
+        <div class="card card-lg form-card">
+          <div class="form-head">
+            <div>
+              <h2>Enter 10-digit PNR</h2>
+              <p class="tiny text-muted">Instant simulated PNR lookup &mdash; try a demo PNR or enter any 10 digits.</p>
+            </div>
+            <button class="btn btn-soft btn-sm" type="button" id="sampleBtn">Fill demo PNR</button>
+          </div>
+
+          <!-- Demo PNR Quick-Select Cards -->
+          <div class="demo-pnr-section" aria-label="Demo PNR numbers">
+            <span class="preset-label">Try demo PNRs:</span>
+            <div class="demo-pnr-grid">
+              <button class="demo-pnr-card" type="button" data-pnr="4128956321">
+                <div class="demo-pnr-top">
+                  <strong class="mono">4128956321</strong>
+                  <span class="badge chip-good">WAIT</span>
+                </div>
+                <span class="demo-pnr-meta">12951 &middot; Mumbai &rarr; Delhi &middot; WL 24&rarr;14</span>
+              </button>
+
+              <button class="demo-pnr-card" type="button" data-pnr="6519042817">
+                <div class="demo-pnr-top">
+                  <strong class="mono">6519042817</strong>
+                  <span class="badge chip-warn">WATCH</span>
+                </div>
+                <span class="demo-pnr-meta">12009 &middot; Mumbai &rarr; Ahmedabad &middot; WL 45&rarr;40</span>
+              </button>
+
+              <button class="demo-pnr-card" type="button" data-pnr="8245109364">
+                <div class="demo-pnr-top">
+                  <strong class="mono">8245109364</strong>
+                  <span class="badge chip-bad">SWITCH</span>
+                </div>
+                <span class="demo-pnr-meta">22945 &middot; Rajkot &rarr; Mumbai &middot; WL 60&rarr;59</span>
+              </button>
+            </div>
+          </div>
+
+          <form id="checkForm" novalidate>
+
+            <div class="field">
+              <label for="pnrNumber">10-digit PNR Number</label>
+              <div class="pnr-input-wrap">
+                <input class="input pnr-input mono" id="pnrNumber" name="pnrNumber" type="text"
+                       inputmode="numeric" maxlength="10" autocomplete="off"
+                       placeholder="e.g. 4128956321" aria-describedby="err-pnrNumber pnrHelper">
+                <span class="pnr-counter mono" id="pnrCounter">0 / 10</span>
+              </div>
+              <span class="hint" id="pnrHelper">Enter 10 digits printed at the top-left of your IRCTC ticket or SMS.</span>
+              <span class="error-text" id="err-pnrNumber" role="alert"></span>
+            </div>
+
+            <!-- Live Fetched PNR Snapshot (revealed once 10 digits are entered) -->
+            <div class="pnr-snapshot hide" id="pnrSnapshot" aria-live="polite">
+              <div class="snapshot-head">
+                <span class="snapshot-title">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                  PNR Details Resolved
+                </span>
+                <span class="badge badge-sim" id="snapshotTag">Simulated PNR Lookup</span>
+              </div>
+              <div class="snapshot-grid" id="snapshotGrid"></div>
+            </div>
+
+            <div class="analysing-box hide" id="analysingBox" aria-hidden="true">
+              <div class="skeleton skeleton-line"></div>
+              <div class="skeleton skeleton-line short"></div>
+              <p class="small bold">Fetching PNR status &amp; scoring 6 confirmation signals&hellip;</p>
+            </div>
+
+            <div class="submit-row">
+              <span class="btn-go-wrap">
+                <button class="btn-go" type="submit" id="analyseBtn">
+                  Check PNR Status
+                  <span class="btn-icon">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+                    </svg>
+                  </span>
+                </button>
+              </span>
+              <p class="tiny text-muted">Instant simulated check &middot; Zero data leaves your browser.</p>
+            </div>
+
+          </form>
+        </div>
+
+        <!-- ---------------- SIDE GUIDES ---------------- -->
+        <aside class="tips-column">
+          <div class="card tip-card reveal">
+            <div class="tip-head">
+              <span class="tip-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </span>
+              <h3>Where is my PNR?</h3>
+            </div>
+            <ul class="tip-list">
+              <li><span class="tip-dot"></span><span><strong>E-Ticket PDF:</strong> 10-digit number printed at the top-left corner above train details.</span></li>
+              <li><span class="tip-dot"></span><span><strong>SMS Alert:</strong> Sent by IRCTC immediately after booking (e.g. PNR: 4128956321).</span></li>
+              <li><span class="tip-dot"></span><span><strong>Demo Mode:</strong> Use any preset above or type any 10 digits to preview instant scoring.</span></li>
+            </ul>
+          </div>
+
+          <div class="card tip-card tip-accent reveal">
+            <div class="tip-head">
+              <span class="tip-icon is-accent" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              </span>
+              <h3>What PNR lookup checks</h3>
+            </div>
+            <p class="small">TickTalk automatically reads your booking vs current WL movement, quota priority, days to chart, and corridor trends from your PNR.</p>
+          </div>
+
+          <div class="card tip-card reveal">
+            <div class="tip-head">
+              <span class="tip-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+              </span>
+              <h3>Quota priority guide</h3>
+            </div>
+            <ul class="quota-mini">
+              <li><strong>GNWL</strong><span>Highest priority (originating stations)</span></li>
+              <li><strong>PQWL</strong><span>Medium (pooled intermediate stations)</span></li>
+              <li><strong>RLWL</strong><span>Lower (remote station quota)</span></li>
+              <li><strong>TQWL</strong><span>Lowest (Tatkal waitlist)</span></li>
+            </ul>
+            <span class="badge badge-sim mt-2">Simulated PNR demo</span>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../shared/js/data.js"></script>
+  <script src="../shared/js/engine.js"></script>
+  <script src="../shared/js/auth.js"></script>
+  <script src="../shared/js/common.js"></script>
+  <script src="check.js"></script>
+</body>
+</html>

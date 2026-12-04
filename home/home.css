@@ -1,0 +1,534 @@
+/* ==========================================================================
+   home.css  -  Home page styles (Rail-Tech layout, live card, steps, stats)
+   ========================================================================== */
+
+/* ==========================================================================
+   1. HERO
+   ========================================================================== */
+.hero {
+  padding: 40px 0 48px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s4);
+  align-items: center;
+}
+
+.hero-copy > .badge { margin-bottom: var(--s2); }
+
+.hero-title {
+  margin-bottom: var(--s2);
+  min-height: 2.2em;
+}
+
+.caret {
+  display: inline-block;
+  width: 2.5px;
+  height: .9em;
+  margin-left: 4px;
+  vertical-align: -.06em;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: var(--s3);
+}
+
+.hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: var(--s3);
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.hero-points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero-points svg {
+  width: 16px;
+  height: 16px;
+  color: var(--good);
+  flex-shrink: 0;
+}
+
+
+/* ==========================================================================
+   2. HERO VISUAL  (Live WL Intelligence Card)
+   ========================================================================== */
+.hero-visual {
+  width: 100%;
+}
+
+.rail-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: var(--s3);
+  display: grid;
+  gap: 18px;
+}
+
+.rail-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rail-code {
+  display: block;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--primary);
+  margin-bottom: 2px;
+}
+
+.rail-name {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Route corridor with sleek gliding train */
+.route-corridor {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sub);
+  border: 1px solid var(--border);
+}
+
+.station-pt strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+.station-pt span {
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.text-right { text-align: right; }
+
+.corridor-track {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.corridor-track::before,
+.corridor-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--primary);
+  z-index: 1;
+}
+
+.corridor-track::before { left: 0; }
+.corridor-track::after {
+  right: 0;
+  background: var(--accent);
+  animation: pulseRing 2.2s ease-out infinite;
+}
+
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(217, 93, 36, .45); }
+  70%  { box-shadow: 0 0 0 8px rgba(217, 93, 36, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(217, 93, 36, 0); }
+}
+
+.corridor-line {
+  width: 100%;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, #B8CAE3 0 8px, transparent 8px 14px);
+}
+
+.corridor-train {
+  position: absolute;
+  left: 0;
+  top: 4px;
+  z-index: 2;
+  animation: trainGlide 5.5s linear infinite;
+}
+
+@keyframes trainGlide {
+  0%   { transform: translateX(-32px); }
+  100% { transform: translateX(260px); }
+}
+
+/* Metrics grid inside hero card */
+.rail-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.rail-metric {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-sub);
+  border: 1px solid var(--border);
+}
+
+.rail-metric span:first-child {
+  display: block;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.rail-metric strong {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+/* Ticket Talks preview box */
+.rail-insight {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--primary-soft);
+  border: 1px solid #C8D9F1;
+}
+
+.insight-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .75rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+
+.insight-date {
+  margin-left: auto;
+  font-size: .72rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.rail-insight p {
+  font-size: .84rem;
+  color: var(--navy);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.insight-bar {
+  display: block;
+  height: 6px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .85);
+  overflow: hidden;
+}
+
+.insight-bar > span {
+  display: block;
+  width: 82%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--good);
+  transform-origin: left;
+  animation: barFill 1.1s ease-out both;
+}
+
+@keyframes barFill {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+
+/* ==========================================================================
+   3. STEPS  (4 numbered steps)
+   ========================================================================== */
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s3);
+}
+
+.step {
+  position: relative;
+  padding: var(--s3);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: var(--s2);
+  border-radius: 8px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  font-size: .88rem;
+}
+
+.step h3 { margin-bottom: 6px; }
+.step p { font-size: .9rem; }
+
+
+/* ==========================================================================
+   4. STATS STRIP
+   ========================================================================== */
+.stats-strip {
+  padding: var(--s5) 0;
+  background: var(--navy);
+  color: #fff;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s3);
+  text-align: center;
+}
+
+.stat {
+  padding: 8px 12px;
+}
+
+.stat-number {
+  display: block;
+  font-size: clamp(1.8rem, 4.5vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 6px;
+  font-size: .82rem;
+  color: #B6C6DC;
+}
+
+
+/* ==========================================================================
+   5. SAMPLE RESULT PREVIEW
+   ========================================================================== */
+.preview-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s4);
+  align-items: center;
+}
+
+.preview-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.mini-ring { width: 156px; height: 156px; transform: rotate(-90deg); }
+
+.mini-ring-track {
+  fill: none;
+  stroke: var(--primary-soft);
+  stroke-width: 11;
+}
+
+.mini-ring-fill {
+  fill: none;
+  stroke: var(--good);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-dasharray: 327;
+  stroke-dashoffset: 327;
+  transition: stroke-dashoffset 1s ease .2s;
+}
+
+.preview-card.is-visible .mini-ring-fill { stroke-dashoffset: 45; }
+
+.mini-ring-text {
+  position: absolute;
+  top: 52px;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.mini-ring-text strong {
+  display: block;
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.mini-ring-text span { font-size: .78rem; color: var(--muted); font-weight: 600; }
+
+.preview-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.preview-right h3 { margin-bottom: 2px; }
+
+.verdict-pill {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: .78rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+}
+
+.verdict-wait { background: var(--good-soft); color: var(--good); border: 1px solid var(--good-border); }
+
+.preview-factors {
+  display: grid;
+  gap: 8px;
+  margin: var(--s3) 0;
+  font-size: .88rem;
+  color: var(--text);
+}
+
+.preview-factors li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: var(--surface-sub);
+  border: 1px solid var(--border);
+}
+
+.preview-factors strong { margin-left: auto; font-weight: 800; }
+
+.preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+.dot-good { background: var(--good); }
+.dot-bad  { background: var(--bad); }
+
+
+/* ==========================================================================
+   6. FINAL CTA BAND
+   ========================================================================== */
+.cta-band {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--s3);
+  align-items: center;
+  padding: var(--s4);
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  box-shadow: var(--shadow);
+}
+
+.cta-copy h2 { margin-bottom: 8px; }
+.cta-copy p { max-width: 48ch; }
+.cta-action { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+
+
+/* ==========================================================================
+   7. RESPONSIVE
+   ========================================================================== */
+@media (min-width: 600px) {
+  .hero { padding: 48px 0 56px; }
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+  .preview-card { grid-template-columns: 200px 1fr; }
+  .cta-band { padding: var(--s4) var(--s5); }
+}
+
+@media (min-width: 900px) {
+  .hero { padding: 56px 0 64px; }
+  .hero-grid { grid-template-columns: 1.08fr .92fr; gap: var(--s5); }
+  .steps { grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
+
+  /* Connecting rail line that draws smoothly across the 4 steps on scroll */
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 42px;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-soft), var(--primary), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1s ease .2s;
+    z-index: 0;
+  }
+  .steps.is-visible::before { transform: scaleX(1); }
+  .step { z-index: 1; }
+
+  .cta-band { grid-template-columns: 1.4fr auto; }
+  .cta-action { align-items: flex-end; text-align: right; }
+}
+
+@media (max-width: 599px) {
+  .rail-metrics { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+  .rail-metric { padding: 8px; }
+  .rail-metric strong { font-size: .88rem; }
+}
+
+@media (max-width: 359px) {
+  .hero { padding: 24px 0 32px; }
+  .rail-card { padding: var(--s2); }
+  .mini-ring { width: 132px; height: 132px; }
+  .mini-ring-text { top: 44px; }
+  .mini-ring-text strong { font-size: 1.75rem; }
+  .cta-band { padding: var(--s3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corridor-train, .caret { animation: none; }
+  .mini-ring-fill { transition: none; }
+  .preview-card.is-visible .mini-ring-fill { stroke-dashoffset: 45; }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alternatives - TickTalk</title>
+  <meta name="description" content="Sample alternative trains, buses, and connecting split routes on your corridor, sorted by time, fare or duration.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/buttons.css">
+  <link rel="stylesheet" href="../shared/css/navbar.css">
+  <link rel="stylesheet" href="alternatives.css">
+</head>
+
+<body data-page="alternatives">
+
+  <div id="navbar"></div>
+
+  <main class="page-enter">
+
+    <section class="alt-head">
+      <div class="container">
+        <span class="badge chip-info">Backup &amp; Connecting Travel Options</span>
+        <h1>Alternatives for your journey</h1>
+        <p class="lead" id="altSummary">Checking your route&hellip;</p>
+      </div>
+    </section>
+
+    <div class="container alt-body">
+
+      <!-- Empty state when no ticket is checked yet -->
+      <div class="card empty-state hide" id="emptyState">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 17-2 4"/><path d="m16 17 2 4"/></svg>
+        </div>
+        <h2>No PNR checked yet</h2>
+        <p>Enter a 10-digit PNR first to see direct trains, AC buses, and smart 2-leg connecting paths (Train + Bus) for your route.</p>
+        <div class="row row-center">
+          <span class="btn-go-wrap">
+            <a class="btn-go" href="../check/check.html">
+              Check PNR Confirmation
+              <span class="btn-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+          </span>
+          <button class="btn btn-outline" type="button" id="previewRouteBtn">Preview Mumbai &rarr; Delhi Options</button>
+        </div>
+      </div>
+
+      <!-- Main alternatives content -->
+      <div id="altContent">
+
+        <div class="alt-controls">
+          <div class="tabs" id="altTabs" role="tablist" aria-label="Alternative types">
+            <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+            <button class="tab-button active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="tab-button" type="button" data-filter="train" role="tab" aria-selected="false">Trains</button>
+            <button class="tab-button" type="button" data-filter="bus" role="tab" aria-selected="false">Buses</button>
+            <button class="tab-button" type="button" data-filter="connecting" role="tab" aria-selected="false">Connecting</button>
+          </div>
+
+          <div class="sort-box">
+            <label for="sortSelect">Sort by</label>
+            <select class="select select-sm" id="sortSelect">
+              <option value="earliest">Earliest departure</option>
+              <option value="cheapest">Cheapest first</option>
+              <option value="shortest">Shortest journey</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="alt-count" id="altCount"></p>
+        <div class="alt-grid" id="altGrid"></div>
+
+        <div class="card empty-state hide" id="noResults">
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </div>
+          <h2>Nothing here</h2>
+          <p>No options match this filter. Try the "All" tab.</p>
+        </div>
+
+        <p class="disclaimer">
+          Direct trains, buses, and connecting split routes shown here are simulated sample options.
+          TickTalk does not sell tickets and cannot book journeys directly.
+        </p>
+      </div>
+
+    </div>
+
+  </main>
+
+  <div class="modal-overlay" id="altModal" role="dialog" aria-modal="true" aria-labelledby="altModalTitle">
+    <div class="modal">
+      <div class="modal-top">
+        <h3 id="altModalTitle">Alternative details</h3>
+        <button class="modal-close" type="button" id="altModalClose" aria-label="Close">&times;</button>
+      </div>
+      <div id="altModalBody"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" type="button" id="altModalOkay">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer"></div>
+
+  <script src="../shared/js/data.js"></script>
+  <script src="../shared/js/engine.js"></script>
+  <script src="../shared/js/auth.js"></script>
+  <script src="../shared/js/common.js"></script>
+  <script src="alternatives.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>About - TickTalk</title>
+  <meta name="description" content="How TickTalk helps railway waiting list passengers understand confirmation odds, Act-By deadlines, and connecting travel alternatives.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/buttons.css">
+  <link rel="stylesheet" href="../shared/css/navbar.css">
+  <link rel="stylesheet" href="about.css">
+</head>
+
+<body data-page="about">
+
+  <div id="navbar"></div>
+
+  <main class="page-enter">
+
+    <section class="about-hero">
+      <div class="container">
+        <span class="badge chip-info">About TickTalk</span>
+        <h1>Every waiting list passenger deserves a straight answer</h1>
+        <p class="hero-tagline">Ticket ka tension? Let&rsquo;s talk!</p>
+        <p class="lead">TickTalk turns confusing railway waitlist numbers into a clear, rule-based decision with an Act-By deadline and smart backup paths.</p>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="story-grid">
+
+          <article class="card card-lg reveal">
+            <span class="badge chip-warn">The problem</span>
+            <h2 class="h3 mt-2">The chart decides, and nobody tells you in time</h2>
+            <p class="mt-2">
+              A waiting list ticket is a promise with no date on it. Passengers keep refreshing
+              apps that show a bare percentage with zero explanation. By the time the number turns red,
+              good alternatives are gone and fares have climbed.
+            </p>
+            <p class="mt-2">
+              Families plan leave from work and students plan exams. Nobody can plan around
+              a queue number that keeps changing without telling you why.
+            </p>
+          </article>
+
+          <article class="card card-lg solution-card reveal">
+            <span class="badge chip-good">Our answer</span>
+            <h2 class="h3 mt-2">Help the passenger decide, not just guess</h2>
+            <ul class="solution-list mt-2">
+              <li>
+                <strong>One clear score.</strong>
+                A transparent score from 5 to 95, built from six visible railway rules.
+              </li>
+              <li>
+                <strong>Reasons in plain words.</strong>
+                Your ticket explains itself in chat cards: what helped, what hurt, and by how much.
+              </li>
+              <li>
+                <strong>A deadline, not a guess.</strong>
+                WAIT, WATCH, or SWITCH &mdash; paired with a clear Act-By date and connecting backups.
+              </li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" id="score">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge chip-info">How it evaluates</span>
+          <h2 class="mt-2">Six transparent signals behind every score</h2>
+          <p>Every ticket starts at a base of 50 points. Six clear rules add or subtract points, kept between 5 and 95.</p>
+        </div>
+
+        <div class="grid" id="factorCards"></div>
+
+        <div class="card score-explain reveal">
+          <h3>Turning the score into an action</h3>
+          <div class="score-bands">
+            <div class="band band-good">
+              <strong class="mono">70 &ndash; 95</strong>
+              <span>Good signs</span>
+              <span class="band-verdict">WAIT</span>
+            </div>
+            <div class="band band-warn">
+              <strong class="mono">40 &ndash; 69</strong>
+              <span>Uncertain</span>
+              <span class="band-verdict">WATCH</span>
+            </div>
+            <div class="band band-bad">
+              <strong class="mono">5 &ndash; 39</strong>
+              <span>High risk</span>
+              <span class="band-verdict">SWITCH</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="future">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge chip-warn">Upcoming roadmap</span>
+          <h2 class="mt-2">Where TickTalk goes next</h2>
+          <p>Expanding from rule-based clarity to real-time railway intelligence and automated alerts.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card card-hover reveal">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+            </div>
+            <h3>Live railway PNR feeds</h3>
+            <p>Connect to live availability feeds so WL movement and chart preparation timings update automatically.</p>
+          </article>
+          <article class="card card-hover reveal">
+            <div class="card-icon is-good" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
+            </div>
+            <h3>Historical trend calibration</h3>
+            <p>Refine cancellation patterns per train, quota, and festival window using multi-year travel logs.</p>
+          </article>
+          <article class="card card-hover reveal">
+            <div class="card-icon is-accent" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            </div>
+            <h3>Smart Act-By alerts</h3>
+            <p>Notify passengers proactively when queue velocity drops or the safe Act-By date approaches.</p>
+          </article>
+          <article class="card card-hover reveal">
+            <div class="card-icon is-warn" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/></svg>
+            </div>
+            <h3>Live backup booking</h3>
+            <p>Surface live alternate train berths, connecting Train + Bus split journeys, and direct coach seats.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" id="pillars">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="badge chip-info">Why TickTalk</span>
+          <h2 class="mt-2">Built for passenger clarity</h2>
+          <p>Focused on practical railway decision-making, transparent reasoning, and fast backup planning.</p>
+        </div>
+
+        <div class="grid-4 team-grid">
+          <article class="card team-card reveal">
+            <span class="team-avatar">01</span>
+            <h3>Explainable Scores</h3>
+            <p class="team-role">Zero Guesswork</p>
+            <p class="tiny">Every positive and negative point is shown clearly.</p>
+          </article>
+          <article class="card team-card reveal">
+            <span class="team-avatar">02</span>
+            <h3>What-If Planning</h3>
+            <p class="team-role">Instant Simulation</p>
+            <p class="tiny">Test how WL drops change your decision in real time.</p>
+          </article>
+          <article class="card team-card reveal">
+            <span class="team-avatar">03</span>
+            <h3>Act-By Deadlines</h3>
+            <p class="team-role">Timely Alerts</p>
+            <p class="tiny">Know the last safe day before alternate fares spike.</p>
+          </article>
+          <article class="card team-card reveal">
+            <span class="team-avatar">04</span>
+            <h3>Connecting Paths</h3>
+            <p class="team-role">Multi-Leg Backup</p>
+            <p class="tiny">Direct trains, buses, and smart Train + Bus split routes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="card card-lg advisory-card reveal">
+          <h2 class="h3">Travel advisory &amp; transparency</h2>
+          <p class="honesty-note mt-2">
+            <strong>Important note:</strong> TickTalk provides illustrative rule-based confirmation guidance using
+            simulated sample schedules and is not affiliated with IRCTC or Indian Railways. Scores cannot guarantee
+            a confirmed berth &mdash; always verify final chart status through official railway channels before travelling.
+          </p>
+        </div>
+
+        <div class="about-cta">
+          <span class="btn-go-wrap">
+            <a class="btn-go" href="../check/check.html">
+              Check PNR Confirmation
+              <span class="btn-icon">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+                </svg>
+              </span>
+            </a>
+          </span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../shared/js/data.js"></script>
+  <script src="../shared/js/auth.js"></script>
+  <script src="../shared/js/common.js"></script>
+  <script src="about.js"></script>
+</body>
+</html>
