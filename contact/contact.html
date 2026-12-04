@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact - TickTalk</title>
+  <meta name="description" content="Questions about TickTalk? Send a message and read the five most common questions.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/buttons.css">
+  <link rel="stylesheet" href="../shared/css/navbar.css">
+  <link rel="stylesheet" href="contact.css">
+</head>
+
+<body data-page="contact">
+
+  <div id="navbar"></div>
+
+  <main class="page-enter">
+
+    <section class="contact-head">
+      <div class="container">
+        <span class="badge chip-info">Support &amp; FAQ</span>
+        <h1>Contact TickTalk</h1>
+        <p class="lead">Found a bug, have a question, or want to share feedback? Write to us below.</p>
+      </div>
+    </section>
+
+    <div class="container contact-body">
+
+      <div class="contact-grid">
+
+        <section class="card card-lg" aria-labelledby="contactFormHeading">
+          <h2 id="contactFormHeading" class="h3">Send a message</h2>
+          <p class="small mb-3">Demo form: messages are saved locally in your browser without sending an email.</p>
+
+          <form id="contactForm" class="contact-form" novalidate>
+
+            <div class="field">
+              <label for="contactName">Your name</label>
+              <input class="input" id="contactName" type="text" autocomplete="name" placeholder="e.g. Aarav Patel">
+              <span class="error-text" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="contactEmail">Email</label>
+              <input class="input" id="contactEmail" type="email" autocomplete="email" placeholder="you@example.com">
+              <span class="error-text" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="contactMessage">Message</label>
+              <textarea class="textarea" id="contactMessage" rows="5" placeholder="Tell us about your journey or feedback..."></textarea>
+              <span class="error-text" role="alert"></span>
+            </div>
+
+            <span class="btn-go-wrap contact-submit">
+              <button class="btn-go" type="submit" id="contactBtn">
+                Send Message
+                <span class="btn-icon">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+                  </svg>
+                </span>
+              </button>
+            </span>
+          </form>
+        </section>
+
+        <aside class="contact-info">
+          <div class="card info-card reveal">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </span>
+            <h3>Email</h3>
+            <p class="small">hello@ticktalk.app</p>
+            <p class="tiny">Demo address. No live mailbox is connected.</p>
+          </div>
+
+          <div class="card info-card reveal">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            </span>
+            <h3>Response time</h3>
+            <p class="small">Within 24 hours (demo)</p>
+            <p class="tiny">Demo contact box &mdash; messages are saved locally in your browser.</p>
+          </div>
+
+          <div class="card info-card reveal">
+            <span class="info-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <h3>Location</h3>
+            <p class="small">Gujarat, India</p>
+            <p class="tiny">Indian Railway waiting-list decision assistant.</p>
+          </div>
+        </aside>
+
+      </div>
+
+      <section class="faq-section" aria-labelledby="faqHeading">
+        <div class="section-head">
+          <h2 id="faqHeading">Frequently asked questions</h2>
+          <p>Select a question to view the answer.</p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Is TickTalk an official railway app?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No. TickTalk is an independent waiting-list clarity web application. Scores are simulated and we are not affiliated with IRCTC or Indian Railways.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Can you guarantee my ticket will be confirmed?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Never. Nobody can promise confirmation before charting. Our score explains the signals visible on your ticket so you can decide earlier.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>How does the 10-digit PNR lookup work?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Enter one of the three built-in Demo PNRs (like 4128956321) or any 10-digit number. TickTalk resolves simulated train, route, and waitlist movement data locally in your browser and calculates the 6-factor score immediately.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>How is the score calculated?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Six rules add or subtract points from a base of 50: current WL, WL movement, days left, category, route trend and season. Every rule is shown on the Result page.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Where is my data stored?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>Locally in your own browser using localStorage and sessionStorage. Nothing is uploaded because there is no backend.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Can I book an alternative directly here?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>No. Alternatives are simulated sample options. The "Explore Alternative" button opens a detail modal with a demo notice.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../shared/js/data.js"></script>
+  <script src="../shared/js/auth.js"></script>
+  <script src="../shared/js/common.js"></script>
+  <script src="contact.js"></script>
+</body>
+</html>
