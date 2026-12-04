@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your Result - TickTalk</title>
+  <meta name="description" content="Your simulated waiting list score, the six reasons behind it, and a clear wait / watch / switch verdict.">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/logo-icon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../shared/css/base.css">
+  <link rel="stylesheet" href="../shared/css/buttons.css">
+  <link rel="stylesheet" href="../shared/css/navbar.css">
+  <link rel="stylesheet" href="result.css">
+</head>
+
+<body data-page="result">
+
+  <div id="navbar"></div>
+
+  <main class="page-enter">
+
+    <!-- ================================================================
+         PAGE HEADER + SUMMARY BAR (filled by result.js)
+         ================================================================ -->
+    <section class="result-head">
+      <div class="container">
+        <span class="badge chip-info">Step 2 of 2</span>
+        <h1>Your ticket result</h1>
+        <p class="lead">Read the score, then read the reasons. The decision is yours - we only explain.</p>
+        <div class="summary-bar card" id="summaryBar"></div>
+      </div>
+    </section>
+
+    <div class="container result-body">
+
+      <!-- ==============================================================
+           SCORE RING + VERDICT
+           ============================================================== -->
+      <div class="result-top">
+
+        <section class="card score-card" aria-labelledby="scoreHeading">
+          <div class="score-head">
+            <h2 id="scoreHeading" class="h3">Confirmation score</h2>
+            <span class="badge badge-sim">Simulated demo score</span>
+          </div>
+
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="Confirmation score ring">
+              <circle class="ring-track" cx="100" cy="100" r="80"></circle>
+              <!-- dashoffset is set in result.js so the ring fills from empty -->
+              <circle class="ring-fill ring-good" id="ringFill" cx="100" cy="100" r="80"
+                      style="stroke-dasharray: 502.65; stroke-dashoffset: 502.65;"></circle>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-score" id="ringScore">0</span>
+              <span class="ring-outof">out of 95</span>
+            </div>
+          </div>
+
+          <div class="ring-meta">
+            <span class="badge chip-good risk-chip" id="riskChip">Good signs</span>
+            <p class="small" id="riskText">The signs are in your favour.</p>
+          </div>
+        </section>
+
+        <section class="card verdict-card verdict-good" id="verdictCard" aria-labelledby="verdictHeading">
+          <p class="eyebrow">The verdict</p>
+          <h2 class="verdict-word" id="verdictHeading"><span id="verdictWord">WAIT</span></h2>
+          <p id="verdictNote">Waiting looks reasonable.</p>
+
+          <div class="verdict-grid">
+            <div class="verdict-box">
+              <span class="tiny">Act by</span>
+              <strong id="actByDate">-</strong>
+            </div>
+            <div class="verdict-box">
+              <span class="tiny">Decide within</span>
+              <strong id="decideDays">-</strong>
+            </div>
+          </div>
+
+          <p class="hint" id="chartNote">Chart is usually prepared a few hours before departure.</p>
+        </section>
+
+      </div>
+
+      <!-- ==============================================================
+           FOUR INFO TILES (filled by result.js)
+           ============================================================== -->
+      <div class="tiles" id="tiles"></div>
+
+      <!-- ==============================================================
+           SMART WARNING BANNER (colour + text depend on the risk)
+           ============================================================== -->
+      <div class="warning-banner" id="warningBanner" role="status"></div>
+
+      <!-- ==============================================================
+           TICKET TALKS  (chat bubbles appear one by one)
+           ============================================================== -->
+      <section class="card chat-card" aria-labelledby="chatHeading">
+        <div class="chat-head">
+          <div>
+            <h2 id="chatHeading" class="h3">Ticket Talks</h2>
+            <p class="small">Your ticket explains itself in plain words.</p>
+          </div>
+          <span class="badge chip-info">6 factors</span>
+        </div>
+        <div class="chat-list" id="chatList" aria-live="polite"></div>
+      </section>
+
+      <!-- ==============================================================
+           WHY THIS SCORE  +  WHAT-IF SLIDER
+           ============================================================== -->
+      <div class="result-grid">
+
+        <section class="card why-card" aria-labelledby="whyHeading">
+          <h2 id="whyHeading" class="h3">Why this score</h2>
+          <p class="small">Every row is one rule from the engine. Green adds points, red takes them away.</p>
+          <div class="factor-list" id="factorList"></div>
+          <p class="score-total" id="scoreTotal"></p>
+        </section>
+
+        <section class="card whatif-card" aria-labelledby="whatIfHeading">
+          <h2 id="whatIfHeading" class="h3">What if your WL changes?</h2>
+          <p class="small">Move the slider to try a different current WL. The score updates instantly.</p>
+
+          <div class="whatif-slider">
+            <label for="whatIfSlider">Current WL: <strong id="whatIfValue">-</strong></label>
+            <input type="range" id="whatIfSlider" min="1" max="24" value="14" step="1">
+            <div class="slider-ends">
+              <span class="tiny">WL 1</span>
+              <span class="tiny" id="sliderMaxLabel">WL 24</span>
+            </div>
+          </div>
+
+          <div class="whatif-result" id="whatIfResult">
+            <div class="whatif-line"><span>New score</span><strong id="whatIfScore">-</strong></div>
+            <div class="whatif-line"><span>Risk</span><strong id="whatIfRisk">-</strong></div>
+            <div class="whatif-line"><span>Verdict</span><strong id="whatIfVerdict">-</strong></div>
+          </div>
+
+          <p class="hint">This is still a simulated demo score. Use it to understand the trend, not as a promise.</p>
+        </section>
+
+      </div>
+
+      <!-- ==============================================================
+           WL MOVEMENT GRAPH  (inline SVG, drawn by hand)
+           ============================================================== -->
+      <section class="card graph-card" aria-labelledby="graphHeading">
+        <div class="graph-head">
+          <div>
+            <h2 id="graphHeading" class="h3">Waiting list movement</h2>
+            <p class="small">Lower is better. The dotted part is a projection, not a fact.</p>
+          </div>
+          <span class="badge badge-sim">Simulated trend</span>
+        </div>
+
+        <svg class="wl-graph" id="wlGraph" viewBox="0 0 620 220" role="img"
+             aria-label="Line chart of the waiting list going down over six days"></svg>
+
+        <div class="graph-legend">
+          <span class="legend-item"><span class="legend-line solid"></span> Recorded WL</span>
+          <span class="legend-item"><span class="legend-line dotted"></span> Projection</span>
+        </div>
+      </section>
+
+      <!-- ==============================================================
+           MAIN BUTTONS  (filled by result.js so high risk can go first)
+           ============================================================== -->
+      <section class="result-actions" id="resultActions"></section>
+
+      <p class="disclaimer" id="disclaimer"></p>
+
+    </div>
+
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="../shared/js/data.js"></script>
+  <script src="../shared/js/engine.js"></script>
+  <script src="../shared/js/auth.js"></script>
+  <script src="../shared/js/common.js"></script>
+  <script src="result.js"></script>
+</body>
+</html>
